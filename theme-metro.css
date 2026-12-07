@@ -1,0 +1,200 @@
+/* ====================================================================
+   THÈME — Métro (nouvelle structure)
+   Le site devient un plan de ligne de métro : menu vertical fixe à gauche
+   avec ses "stations", sections marquées par un arrêt, cartes en billets
+   colorés et parcours (timelines) à l'horizontale.
+   Seul ce fichier change : le HTML reste identique. En dessous de 960 px
+   (téléphone, tablette), le site reprend sa mise en page classique.
+   Le thème est chargé AVANT style.css : on préfixe avec "html:root".
+   ==================================================================== */
+html:root {
+  --bg: #f1f0fa;
+  --bg-elevated: #e6e4f7;
+  --bg-card: #ffffff;
+  --border: #cfcbee;
+
+  --text-primary: #17143d;
+  --text-muted: #54507f;
+
+  --accent: #5b3df5;
+  --accent-hover: #4528d6;
+  --accent-warm: #e8236f;
+
+  --on-accent: #ffffff;
+  --on-accent-hover: #ffffff;
+
+  --header-bg: rgba(241, 240, 250, 0.92);
+
+  /* Les quatre "lignes" de couleur du plan */
+  --line-1: #e8236f;
+  --line-2: #f5b700;
+  --line-3: #00a7b5;
+  --line-4: #2fb560;
+  --metro-navy: #14123a;
+
+  --radius-card: 6px;
+}
+
+/* ---------- Éléments communs (toutes tailles d'écran) ---------- */
+html:root .hero-name::after {
+  content: "";
+  display: block;
+  width: 170px;
+  height: 8px;
+  margin-top: 0.7rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--line-1) 25%, var(--line-2) 25% 50%, var(--line-3) 50% 75%, var(--line-4) 75%);
+}
+html:root .section-title::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 0.8rem;
+  border-radius: 50%;
+  border: 5px solid var(--line-1);
+  background: #fff;
+  vertical-align: middle;
+}
+html:root .section-alt .section-title::before { border-color: var(--line-3); }
+
+/* Cartes en "billets" : une couleur de ligne par carte */
+html:root .project-card,
+html:root .skill-card,
+html:root .cert-card {
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--line-1);
+}
+html:root .projects-grid > :nth-child(4n+2),
+html:root .skills-grid > :nth-child(4n+2),
+html:root .cert-grid > :nth-child(4n+2) { border-top-color: var(--line-2); }
+html:root .projects-grid > :nth-child(4n+3),
+html:root .skills-grid > :nth-child(4n+3),
+html:root .cert-grid > :nth-child(4n+3) { border-top-color: var(--line-3); }
+html:root .projects-grid > :nth-child(4n+4),
+html:root .skills-grid > :nth-child(4n+4),
+html:root .cert-grid > :nth-child(4n+4) { border-top-color: var(--line-4); }
+
+/* ---------- Grands écrans : menu latéral + parcours horizontaux ---------- */
+@media (min-width: 960px) {
+  html:root body { padding-left: 260px; }
+
+  html:root .site-header {
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    width: 260px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 2rem 1.25rem 1.5rem;
+    background: var(--metro-navy);
+    border-bottom: 0;
+    backdrop-filter: none;
+    overflow-y: auto;
+  }
+  html:root .header-right {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 1.25rem;
+    min-height: 100%;
+  }
+  html:root .header-right::before {
+    content: "CANNIERE Bastien\A BTS SIO · option SISR";
+    white-space: pre-line;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    color: #fff;
+  }
+
+  /* La "ligne" : un trait vertical avec une station par lien */
+  html:root .main-nav {
+    position: relative;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 0.15rem;
+    padding-left: 1.6rem;
+  }
+  html:root .main-nav::before {
+    content: "";
+    position: absolute;
+    left: 7px; top: 14px; bottom: 14px;
+    width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--line-1), var(--line-2), var(--line-4), var(--line-3));
+  }
+  html:root .main-nav a {
+    position: relative;
+    border-radius: 4px;
+    padding: 0.4rem 0.6rem;
+    color: #cdcbf5;
+    background: transparent;
+  }
+  html:root .main-nav a::before {
+    content: "";
+    position: absolute;
+    left: -1.6rem;
+    margin-left: 3px;
+    top: 50%;
+    width: 12px; height: 12px;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: var(--metro-navy);
+    border: 3px solid #fff;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  html:root .main-nav a:hover,
+  html:root .main-nav a:focus-visible {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.09);
+  }
+  html:root .main-nav a:hover::before,
+  html:root .main-nav a:focus-visible::before {
+    background: var(--line-2);
+    border-color: var(--line-2);
+  }
+  html:root .main-nav a.nav-cta {
+    margin-top: 0.6rem;
+    color: #fff;
+    background: var(--line-1);
+  }
+  html:root .main-nav a.nav-cta:hover { background: #ff3d85; color: #fff; }
+
+  html:root .theme-switcher { margin-top: auto; }
+  html:root .theme-switcher select {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  html:root .theme-switcher select option { color: #17143d; }
+
+  html:root .hero { min-height: 100vh; }
+  html:root .section { scroll-margin-top: 0; }
+
+  /* Parcours : de verticaux à horizontaux, comme une ligne de métro */
+  html:root .timeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding: 1.75rem 0 0;
+    border-left: 0;
+    border-top: 4px solid var(--accent);
+    border-radius: 2px;
+  }
+  html:root .timeline-item {
+    flex: 1 1 220px;
+    padding-bottom: 0;
+  }
+  html:root .timeline-dot {
+    left: 0;
+    top: -36px;
+    width: 14px; height: 14px;
+    background: #fff;
+    border: 4px solid var(--line-1);
+    box-sizing: border-box;
+  }
+}

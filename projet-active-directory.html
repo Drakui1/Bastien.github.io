@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Active Directory Windows 2016 — Bastien CANNIERE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Thème de couleurs : changez uniquement le nom de fichier ci-dessous pour changer toute la palette du site.
+     Options disponibles : theme-light-ciel.css (par défaut) / theme-light-ivoire.css / theme-light-brume.css / theme-dark.css / theme-terminal.css / theme-metro.css -->
+<link rel="stylesheet" href="theme-light-ciel.css" id="theme-link">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-right">
+    <nav class="main-nav">
+      <a href="index.html#projets">← Retour aux projets</a>
+    </nav>
+
+    <!-- Sélecteur de thème : change dynamiquement la feuille de style de couleurs (voir theme-switcher.js) -->
+    <div class="theme-switcher">
+      <label for="theme-select" class="visually-hidden">Choisir un thème de couleurs</label>
+      <select id="theme-select">
+        <option value="theme-light-ciel.css">Ciel clair</option>
+        <option value="theme-light-ivoire.css">Ivoire</option>
+        <option value="theme-light-brume.css">Brume</option>
+        <option value="theme-dark.css">Sombre</option>
+        <option value="theme-terminal.css">Terminal</option>
+        <option value="theme-metro.css">Métro</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="project-page">
+  <section class="section project-hero">
+    <span class="project-eyebrow-plain">Projet</span>
+    <h1 class="project-title">Active Directory Windows 2016</h1>
+  </section>
+
+  <!-- ==================== EXPLICATION DU PROJET ==================== -->
+  <section class="section section-alt">
+    <h2 class="section-title">Explication du projet</h2>
+    <div class="project-text">
+      <p>Projet individuel réalisé en machine virtuelle Hyper-V. J'ai installé Windows Server 2016 puis mis en place un Active Directory : promotion du serveur en contrôleur de domaine avec le DNS, puis jonction d'un client Windows 10 au domaine.</p>
+      <p>J'ai ensuite organisé l'annuaire (conteneurs et groupes), créé une stratégie de groupe (GPO) et automatisé la création d'utilisateurs à partir d'un fichier CSV avec un script PowerShell. Un dossier partagé a été mis en place avec des droits différents pour les élèves et les professeurs.</p>
+      <p>Pour finir, j'ai ajouté un second contrôleur de domaine avec réplication de l'annuaire, et un DHCP en équilibrage de charge sur les deux serveurs. Les tests ont été faits avec le serveur principal seul, les deux serveurs, puis le serveur auxiliaire seul.</p>
+      <p>Incidents rencontrés : le serveur s'affichait en ligne de commande seulement (réinstallé avec l'interface graphique), et la jonction au domaine échouait car les deux machines n'étaient pas sur le même commutateur virtuel Hyper-V.</p>
+      <!-- Pour ajouter une capture : <figure class="project-figure"><img src="images/nom.png" alt="Description"><figcaption>Légende</figcaption></figure> -->
+    </div>
+  </section>
+
+  <!-- ==================== COMPÉTENCES MOBILISÉES ==================== -->
+  <section class="section">
+    <h2 class="section-title">Compétences mobilisées</h2>
+    <div class="project-text">
+      <ul>
+        <li>Administration de Windows Server et d'un annuaire Active Directory</li>
+        <li>Gestion des comptes, des groupes et des droits d'accès</li>
+        <li>Stratégies de groupe (GPO) et scripts PowerShell</li>
+        <li>Redondance : second contrôleur de domaine et DHCP en équilibrage de charge</li>
+        <li>Diagnostic et résolution d'incidents</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Bastien Cannière</p>
+</footer>
+
+<script src="theme-switcher.js" defer></script>
+</body>
+</html>

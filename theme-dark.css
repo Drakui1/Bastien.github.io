@@ -1,0 +1,22 @@
+/* ====================================================================
+   THÈME — Ardoise sombre (thème d'origine)
+   Fond ardoise profond, accent turquoise "signal", accent ambre "alerte".
+   ==================================================================== */
+:root {
+  --bg: #10161d;
+  --bg-elevated: #161e27;
+  --bg-card: #1b2530;
+  --border: #2a3644;
+
+  --text-primary: #eef2f6;
+  --text-muted: #93a3b5;
+
+  --accent: #56e0c9;
+  --accent-hover: #6ff0da;
+  --accent-warm: #f2a65a;
+
+  --on-accent: #10161d;
+  --on-accent-hover: #10161d;
+
+  --header-bg: rgba(16, 22, 29, 0.86);
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Installation Keeper — Bastien CANNIERE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Thème de couleurs : changez uniquement le nom de fichier ci-dessous pour changer toute la palette du site.
+     Options disponibles : theme-light-ciel.css (par défaut) / theme-light-ivoire.css / theme-light-brume.css / theme-dark.css / theme-terminal.css / theme-metro.css -->
+<link rel="stylesheet" href="theme-light-ciel.css" id="theme-link">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-right">
+    <nav class="main-nav">
+      <a href="index.html#projets">← Retour aux projets</a>
+    </nav>
+
+    <!-- Sélecteur de thème : change dynamiquement la feuille de style de couleurs (voir theme-switcher.js) -->
+    <div class="theme-switcher">
+      <label for="theme-select" class="visually-hidden">Choisir un thème de couleurs</label>
+      <select id="theme-select">
+        <option value="theme-light-ciel.css">Ciel clair</option>
+        <option value="theme-light-ivoire.css">Ivoire</option>
+        <option value="theme-light-brume.css">Brume</option>
+        <option value="theme-dark.css">Sombre</option>
+        <option value="theme-terminal.css">Terminal</option>
+        <option value="theme-metro.css">Métro</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="project-page">
+  <section class="section project-hero">
+    <span class="project-eyebrow-plain">Activité de stage</span>
+    <h1 class="project-title">Installation Keeper</h1>
+  </section>
+
+  <!-- ==================== EXPLICATION DU PROJET ==================== -->
+  <section class="section section-alt">
+    <h2 class="section-title">Explication du projet</h2>
+    <div class="project-text">
+      <p>Projet réalisé pendant mon stage chez Renz France (activité 27, environ 28 h 30). L'objectif : supprimer les mots de passe enregistrés un peu partout dans l'entreprise et les centraliser dans un gestionnaire de mots de passe, Keeper, pour mieux protéger les données et respecter le RGPD. L'installation s'est faite poste par poste, pour tous les utilisateurs de l'entreprise.</p>
+      <p>J'ai créé les groupes et les synchronisé avec l'Active Directory, invité les utilisateurs avec une connexion SSO, puis créé des dossiers d'équipe auxquels j'ai rattaché les groupes correspondants (avec des droits d'administration limités aux bons dossiers). Une GPO désactive le gestionnaire de mots de passe de Chrome et Edge. J'ai aussi envoyé un mail de prévention général et créé un tableau de suivi (services, personnes, postes, GPO appliquées, explications données).</p>
+      <p>La partie la plus longue a été l'accompagnement des utilisateurs : j'ai installé Keeper sur leur poste, importé leurs mots de passe et fait une démonstration des fonctions, soit environ 55 personnes à raison de 15 à 30 minutes chacune.</p>
+      <p>Incidents rencontrés :</p>
+      <ul>
+        <li>La connexion SSO ne se relançait pas après la fin de la session de 10 h du plugin. Mon hypothèse (le jeton n'est pas renouvelé automatiquement) a été confirmée par un test, puis corrigée avec des GPO Intune et Azure AD qui relancent le SSO à l'ouverture de session.</li>
+        <li>Le poste de mon tuteur avait disparu d'Azure AD et d'Intune : j'ai délié puis rejoint à nouveau le compte pour recréer le poste.</li>
+        <li>Disparition de dossiers partagés lors d'une perte de connexion, et d'utilisateurs dans Keeper malgré leur présence dans l'AD.</li>
+        <li>Un point resté sans explication : Keeper redemandait parfois le mot de passe de session Windows malgré les GPO.</li>
+      </ul>
+      <!-- Pour ajouter une capture : <figure class="project-figure"><img src="images/nom.png" alt="Description"><figcaption>Légende</figcaption></figure> -->
+    </div>
+  </section>
+
+  <!-- ==================== COMPÉTENCES MOBILISÉES ==================== -->
+  <section class="section">
+    <h2 class="section-title">Compétences mobilisées</h2>
+    <div class="project-text">
+      <ul>
+        <li>Gestion des mots de passe et protection des données (RGPD)</li>
+        <li>Active Directory, groupes, SSO, Azure AD et Intune</li>
+        <li>GPO (désactivation des gestionnaires de mots de passe des navigateurs)</li>
+        <li>Planification d'un déploiement et suivi dans un tableau</li>
+        <li>Accompagnement des utilisateurs (environ 55 personnes)</li>
+        <li>Diagnostic d'incidents et tests d'hypothèses</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Bastien Cannière</p>
+</footer>
+
+<script src="theme-switcher.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+/* ====================================================================
+   THÈME — Brume (slate clair)
+   Fond gris-blanc neutre, accent bleu franc, accent corail.
+   Variante la plus sobre et "tech", contraste marqué.
+   ==================================================================== */
+:root {
+  --bg: #f7f8fa;
+  --bg-elevated: #eef0f3;
+  --bg-card: #ffffff;
+  --border: #e1e5ea;
+
+  --text-primary: #1b222b;
+  --text-muted: #626c78;
+
+  --accent: #2f6fe0;
+  --accent-hover: #2559b8;
+  --accent-warm: #e85c71;
+
+  --on-accent: #ffffff;
+  --on-accent-hover: #ffffff;
+
+  --header-bg: rgba(247, 248, 250, 0.86);
+}

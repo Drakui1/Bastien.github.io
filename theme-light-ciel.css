@@ -1,0 +1,23 @@
+/* ====================================================================
+   THÈME — Ciel clair
+   Fond bleu-gris très clair, accent turquoise profond, accent ambre.
+   Variante claire et fraîche, toujours dans l'esprit "réseau/infra".
+   ==================================================================== */
+:root {
+  --bg: #f4f7fb;
+  --bg-elevated: #eaf0f7;
+  --bg-card: #ffffff;
+  --border: #dbe3ec;
+
+  --text-primary: #16202b;
+  --text-muted: #57687a;
+
+  --accent: #0e9c93;
+  --accent-hover: #0b7f78;
+  --accent-warm: #d97b2e;
+
+  --on-accent: #ffffff;
+  --on-accent-hover: #ffffff;
+
+  --header-bg: rgba(244, 247, 251, 0.86);
+}

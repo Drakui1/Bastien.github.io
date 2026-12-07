@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Installation Keeper — Bastien CANNIERE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Thème de couleurs : changez uniquement le nom de fichier ci-dessous pour changer toute la palette du site.
+     Options disponibles : theme-light-ciel.css (par défaut) / theme-light-ivoire.css / theme-light-brume.css / theme-dark.css / theme-terminal.css / theme-metro.css -->
+<link rel="stylesheet" href="theme-light-ciel.css" id="theme-link">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-right">
+    <nav class="main-nav">
+      <a href="index.html#projets">← Retour aux projets</a>
+    </nav>
+
+    <!-- Sélecteur de thème : change dynamiquement la feuille de style de couleurs (voir theme-switcher.js) -->
+    <div class="theme-switcher">
+      <label for="theme-select" class="visually-hidden">Choisir un thème de couleurs</label>
+      <select id="theme-select">
+        <option value="theme-light-ciel.css">Ciel clair</option>
+        <option value="theme-light-ivoire.css">Ivoire</option>
+        <option value="theme-light-brume.css">Brume</option>
+        <option value="theme-dark.css">Sombre</option>
+        <option value="theme-terminal.css">Terminal</option>
+        <option value="theme-metro.css">Métro</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="project-page">
+  <section class="section project-hero">
+    <span class="project-eyebrow-plain">Projet</span>
+    <h1 class="project-title">Installation Keeper</h1>
+  </section>
+
+  <!-- ==================== EXPLICATION DU PROJET ==================== -->
+  <section class="section section-alt">
+    <h2 class="section-title">Explication du projet</h2>
+    <div class="project-text">
+      <p>Projet individuel : mise en place d'une supervision avec PRTG Network Monitor (version gratuite, 100 capteurs) pour surveiller un client Windows 10, un commutateur HP 2620-24, un serveur Windows et une machine Debian 13 sous Hyper-V. Après l'installation, j'ai sécurisé la console (passage en HTTPS et changement du mot de passe par défaut).</p>
+      <p>J'ai d'abord compris le protocole SNMP : installation de l'agent sous Windows, interrogation avec iReasoning MIB Browser (commandes get, getnext et walk), modification des champs sysLocation et sysContact dans le registre, et observation d'une requête SNMP dans Wireshark (UDP, port 161).</p>
+      <p>Dans PRTG, j'ai ajouté des équipements et plusieurs types de capteurs : ping, service HTTP, base MySQL (avec seuils d'avertissement et d'alerte sur une requête), port 443 et espace disque par WMI. J'ai testé les changements d'état (vert, jaune, rouge) en coupant des équipements, essayé l'exploration automatique des capteurs et consulté les cartes, rapports, logs et tickets.</p>
+      <p>Sur la Debian 13, j'ai configuré l'agent SNMP (snmpd) puis créé une alarme : si la charge CPU dépasse 60 % pendant 60 secondes, PRTG déclenche une notification par e-mail et message push. Limite constatée : l'envoi du mail a retourné une erreur DNS, la notification est donc bien déclenchée et tracée dans les logs mais l'e-mail n'est pas arrivé.</p>
+      <!-- Pour ajouter une capture : <figure class="project-figure"><img src="images/nom.png" alt="Description"><figcaption>Légende</figcaption></figure> -->
+    </div>
+  </section>
+
+  <!-- ==================== COMPÉTENCES MOBILISÉES ==================== -->
+  <section class="section">
+    <h2 class="section-title">Compétences mobilisées</h2>
+    <div class="project-text">
+      <ul>
+        <li>Supervision d'équipements et de services (ping, HTTP, MySQL, port, disque)</li>
+        <li>Protocole SNMP : agent, MIB, requêtes get / getnext / walk</li>
+        <li>Alertes et seuils de notification</li>
+        <li>Administration d'une machine Linux (Debian 13) supervisée</li>
+        <li>Sécurisation d'une console d'administration (HTTPS, mot de passe)</li>
+        <li>Tests de panne et diagnostic</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Bastien Cannière</p>
+</footer>
+
+<script src="theme-switcher.js" defer></script>
+</body>
+</html>

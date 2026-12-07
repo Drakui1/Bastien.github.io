@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Bastien — CANNIERE Bastien</title>
+<meta name="description" content="Portfolio de Bastien CANNIERE, étudiant en BTS SIO option SISR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Thème de couleurs : changez uniquement le nom de fichier ci-dessous pour changer toute la palette du site.
+     Options disponibles : theme-light-ciel.css (par défaut) / theme-light-ivoire.css / theme-light-brume.css / theme-dark.css / theme-terminal.css / theme-metro.css -->
+<link rel="stylesheet" href="theme-light-ciel.css" id="theme-link">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<!-- Navigation en ancres HTML pures (href="#id-section"), aucun JavaScript requis -->
+<header class="site-header">
+  <div class="header-right">
+    <nav class="main-nav">
+      <a href="#apropos">À propos</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours-personnel">Parcours personnel</a>
+      <a href="#parcours-professionnel">Parcours professionnel</a>
+      <a href="#e5">E5</a>
+      <a href="#e6">E6</a>
+      <a href="#tableau-competences">Tableau de synthèse</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact" class="nav-cta">Me contacter</a>
+    </nav>
+
+    <!-- Sélecteur de thème : change dynamiquement la feuille de style de couleurs (voir theme-switcher.js) -->
+    <div class="theme-switcher">
+      <label for="theme-select" class="visually-hidden">Choisir un thème de couleurs</label>
+      <select id="theme-select">
+        <option value="theme-light-ciel.css">Ciel clair</option>
+        <option value="theme-light-ivoire.css">Ivoire</option>
+        <option value="theme-light-brume.css">Brume</option>
+        <option value="theme-dark.css">Sombre</option>
+        <option value="theme-terminal.css">Terminal</option>
+        <option value="theme-metro.css">Métro</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ==================== HERO ==================== -->
+  <section id="hero" class="hero">
+    <div class="hero-text">
+      <p class="hero-welcome">Bienvenue sur mon portfolio</p>
+      <h1 class="hero-name">CANNIERE Bastien</h1>
+      <p class="hero-role">Étudiant en BTS SIO — Option SISR</p>
+      <div class="hero-actions">
+        <a href="#apropos" class="btn btn-primary">Découvrir mon profil</a>
+        <a href="#projets" class="btn btn-ghost">Voir mes projets</a>
+      </div>
+    </div>
+
+    <!-- Illustration réseau : animation légère en SVG pur (balises <animate>), aucun JS -->
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg" class="network-svg">
+        <g class="network-links" stroke="var(--accent)" stroke-width="1" opacity="0.35">
+          <line x1="90" y1="120" x2="240" y2="200"/>
+          <line x1="240" y1="200" x2="390" y2="130"/>
+          <line x1="240" y1="200" x2="200" y2="340"/>
+          <line x1="200" y1="340" x2="360" y2="380"/>
+          <line x1="200" y1="340" x2="80" y2="360"/>
+          <line x1="240" y1="200" x2="120" y2="260"/>
+          <line x1="390" y1="130" x2="360" y2="380"/>
+        </g>
+        <g class="network-nodes">
+          <circle cx="240" cy="200" r="10" fill="var(--accent)">
+            <animate attributeName="r" values="8;12;8" dur="3.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="90" cy="120" r="6" fill="var(--accent-warm)">
+            <animate attributeName="opacity" values="0.5;1;0.5" dur="2.6s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="390" cy="130" r="6" fill="var(--accent-warm)">
+            <animate attributeName="opacity" values="1;0.5;1" dur="3.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="200" cy="340" r="7" fill="var(--accent)">
+            <animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="360" cy="380" r="5" fill="var(--accent-warm)">
+            <animate attributeName="opacity" values="1;0.4;1" dur="3.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="80" cy="360" r="5" fill="var(--accent)">
+            <animate attributeName="opacity" values="0.4;1;0.4" dur="3s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="120" cy="260" r="4" fill="var(--accent-warm)">
+            <animate attributeName="opacity" values="1;0.5;1" dur="2.4s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ==================== À PROPOS ==================== -->
+  <section id="apropos" class="section">
+    <h2 class="section-title">À propos</h2>
+    <div class="about-content">
+      <p>
+        Je suis élève en BTS SIO (Services Informatiques aux Organisations) au lycée Robert Schuman à Metz,
+        où j'ai choisi la spécialité SISR — Solutions d'Infrastructure, Systèmes et Réseaux.
+      </p>
+      <p>
+        Actuellement en dernière année de BTS, je suis à la recherche d'une alternance pour l'année prochaine
+        afin de poursuivre mon apprentissage sur le terrain et de mettre en pratique mes compétences en
+        administration réseau et systèmes.
+      </p>
+
+      <!-- Bouton de téléchargement du CV : remplacez "cv.pdf" par le chemin réel de votre fichier -->
+      <a href="cv.pdf" download class="btn btn-primary cv-btn">Télécharger mon CV</a>
+    </div>
+  </section>
+
+  <!-- ==================== CERTIFICATIONS ==================== -->
+  <section id="certifications" class="section section-alt">
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-intro">Les certifications obtenues au fil de mon parcours.</p>
+
+    <!--
+      Zone à compléter manuellement.
+      Dupliquez le bloc <article class="cert-card"> pour chaque certification.
+      Exemple de structure fournie ci-dessous (à modifier ou supprimer) :
+    -->
+    <div class="cert-grid" id="cert-list">
+      <article class="cert-card">
+        <h3>CEC — Cambridge English Certificate, niveau C1</h3>
+        <p>Cambridge University Press &amp; Assessment — Octobre 2024</p>
+      </article>
+      <article class="cert-card">
+        <h3>Méthode EBIOS Risk Manager (MOOC)</h3>
+        <p>ANSSI — Octobre 2025</p>
+      </article>
+      <!--
+      <article class="cert-card">
+        <h3>Nom de la certification</h3>
+        <p>Organisme délivrant la certification — Année</p>
+      </article>
+      -->
+    </div>
+  </section>
+
+  <!-- ==================== COMPÉTENCES ==================== -->
+  <section id="competences" class="section">
+    <h2 class="section-title">Compétences</h2>
+    <p class="section-intro">Les compétences acquises tout au long de ma formation et de mes expériences.</p>
+
+    <!--
+      Chaque compétence est encadrée dans un "cadre" (.skill-card).
+      Dupliquez ce bloc pour ajouter vos autres compétences.
+    -->
+    <div class="skills-grid">
+      <article class="skill-card">
+        <h3>Travail d'équipe</h3>
+        <p>Collaborer avec les autres, partager l'information et avancer ensemble sur les projets et en stage.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Ticketing</h3>
+        <p>Prendre en charge, suivre et clôturer les demandes des utilisateurs avec un outil de tickets.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Routage inter-VLAN</h3>
+        <p>Faire communiquer des réseaux virtuels (VLAN) entre eux grâce à un routeur ou à un switch de niveau 3.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Maintenance matériel</h3>
+        <p>Diagnostiquer, réparer et remplacer le matériel informatique (postes, périphériques, équipements réseau).</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Supervision</h3>
+        <p>Surveiller l'état des serveurs et des services pour repérer les pannes avant les utilisateurs.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Mise en place de redondance</h3>
+        <p>Doubler les liens et les équipements pour que le réseau continue de fonctionner en cas de panne.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Mise en place de haute disponibilité</h3>
+        <p>Faire en sorte qu'un service reste accessible en continu, même si un équipement tombe.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Administration réseau</h3>
+        <p>Configurer et maintenir les équipements réseau (switchs, routeurs) au quotidien.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Création de réseaux</h3>
+        <p>Concevoir et monter un réseau : plan d'adressage, VLAN, équipements et services.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Cybersécurité (physique et logique)</h3>
+        <p>Protéger les accès aux locaux et au matériel, ainsi que les systèmes, comptes et données.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Anglais C1 (everyday life)</h3>
+        <p>Comprendre et s'exprimer aisément à l'écrit et à l'oral dans les situations de la vie courante.</p>
+      </article>
+
+      <article class="skill-card">
+        <h3>Espagnol B2</h3>
+        <p>Se faire comprendre et suivre une conversation courante avec un bon niveau d'autonomie.</p>
+      </article>
+
+      <!--
+      <article class="skill-card">
+        <h3>Nom de la compétence</h3>
+        <p>Description de la compétence.</p>
+      </article>
+      -->
+    </div>
+  </section>
+
+  <!-- ==================== PARCOURS PERSONNEL ==================== -->
+  <section id="parcours-personnel" class="section section-alt">
+    <h2 class="section-title">Parcours personnel</h2>
+
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="timeline-content">
+          <span class="timeline-date">2021 — 2024</span>
+          <h3>Baccalauréat Général, mention Assez Bien</h3>
+          <p>Lycée Louis Casimir Teyssier, Bitche 57230</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="timeline-content">
+          <span class="timeline-date">2024 — 2025</span>
+          <h3>Licence Information-Communication</h3>
+          <p>Île du Saulcy, Metz 57000</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="timeline-content">
+          <span class="timeline-date">2025 — 2027</span>
+          <h3>BTS SIO — Option SISR</h3>
+          <p>Lycée Robert Schuman, Metz 57000</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ==================== PARCOURS PROFESSIONNEL ==================== -->
+  <section id="parcours-professionnel" class="section">
+    <h2 class="section-title">Parcours professionnel</h2>
+
+    <ol class="timeline">
+      <li class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="timeline-content">
+          <span class="timeline-date">Juin 2025 — Juillet 2025</span>
+          <h3>Employé Polyvalent, CDI</h3>
+          <p>McDonald's, Bitche 57230</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="timeline-content">
+          <span class="timeline-date">Mai 2026 — Juin 2026</span>
+          <h3>Stage — Service informatique</h3>
+          <p>Renz France, Woustviller 57915</p>
+        </div>
+      </li>
+      <li class="timeline-item">
+        <span class="timeline-dot"></span>
+        <div class="timeline-content">
+          <span class="timeline-date">18 janvier 2027 — 20 février 2027</span>
+          <h3>Stage — Service informatique</h3>
+          <p>Renz France, Woustviller 57915</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ==================== E5 ==================== -->
+  <!-- Même principe que la section Projets : une carte renvoie vers une page dédiée
+       (e5.html) contenant une section "Explication" et une section "Compétences mobilisées". -->
+  <section id="e5" class="section section-alt">
+    <h2 class="section-title">E5</h2>
+    <p class="section-intro">Épreuve pratique et orale — Administration des systèmes et des réseaux. Cliquez pour découvrir le détail de cette épreuve et les compétences mobilisées.</p>
+
+    <div class="projects-grid">
+      <a href="e5.html" class="project-card">
+        <h3>E5</h3>
+        <span class="project-link-label">Voir le détail →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== E6 ==================== -->
+  <!-- Même principe que la section Projets : une carte renvoie vers une page dédiée
+       (e6.html) contenant une section "Explication" et une section "Compétences mobilisées". -->
+  <section id="e6" class="section">
+    <h2 class="section-title">E6</h2>
+    <p class="section-intro">Épreuve écrite — Cybersécurité des services informatiques. Cliquez pour découvrir le détail de cette épreuve et les compétences mobilisées.</p>
+
+    <div class="projects-grid">
+      <a href="e6.html" class="project-card">
+        <h3>E6</h3>
+        <span class="project-link-label">Voir le détail →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== TABLEAU DE SYNTHÈSE DES COMPÉTENCES ==================== -->
+  <section id="tableau-competences" class="section section-alt">
+    <h2 class="section-title">Tableau de synthèse des compétences</h2>
+    <div class="about-content">
+      <p>Retrouvez ici le tableau récapitulatif de mes compétences au format Excel.</p>
+
+      <!-- Bouton de téléchargement du tableau : le fichier doit être nommé "Tableau.xlsx"
+           et placé dans le même dossier que ce fichier "index.html" -->
+      <a href="Tableau.xlsx" download class="btn btn-primary cv-btn">Télécharger le tableau de synthèse</a>
+    </div>
+  </section>
+
+  <!-- ==================== PROJETS ==================== -->
+  <section id="projets" class="section">
+    <h2 class="section-title">Projets</h2>
+    <p class="section-intro">Cliquez sur un projet pour découvrir son fonctionnement et les compétences mobilisées.</p>
+
+    <div class="projects-grid">
+      <a href="projet-keeper.html" class="project-card">
+        <h3>Installation Keeper</h3>
+        <p>Stage Renz France : gestionnaire de mots de passe Keeper synchronisé à l'Active Directory, avec SSO, GPO et accompagnement de 55 utilisateurs.</p>
+        <span class="project-link-label">Voir le projet →</span>
+      </a>
+
+      <a href="projet-active-directory.html" class="project-card">
+        <h3>Active Directory Windows 2016</h3>
+        <p>Domaine Windows Server 2016 : utilisateurs, GPO, script PowerShell, dossiers partagés et second contrôleur de domaine.</p>
+        <span class="project-link-label">Voir le projet →</span>
+      </a>
+
+      <a href="projet-routage-inter-vlan.html" class="project-card">
+        <h3>Routage inter-VLAN</h3>
+        <p>Réseau découpé en 5 VLAN, trunks 802.1Q, routeur, relais DHCP et ACL pour contrôler les échanges.</p>
+        <span class="project-link-label">Voir le projet →</span>
+      </a>
+
+      <a href="projet-supervision.html" class="project-card">
+        <h3>Supervision (Linux, HAProxy)</h3>
+        <p>Serveur web Debian sécurisé, puis répartition de charge et surveillance de l'état des serveurs avec HAProxy.</p>
+        <span class="project-link-label">Voir le projet →</span>
+      </a>
+
+      <a href="projet-supervision-prtg.html" class="project-card">
+        <h3>Supervision avec PRTG (SNMP)</h3>
+        <p>Surveillance d'un client, d'un commutateur et d'une machine Debian avec PRTG et SNMP, avec alertes sur la charge CPU.</p>
+        <span class="project-link-label">Voir le projet →</span>
+      </a>
+
+      <a href="projet-redondance-haute-disponibilite.html" class="project-card">
+        <h3>Redondance et haute disponibilité</h3>
+        <p>LACP et STP sur les commutateurs, IP virtuelle Keepalived (VRRP) avec deux HAProxy, réplication des données.</p>
+        <span class="project-link-label">Voir le projet →</span>
+      </a>
+
+      <a href="projet-commutateur.html" class="project-card">
+        <h3>Installation et sécurisation d'un commutateur</h3>
+        <p>Configuration d'un commutateur Cisco : SSH, port security et sauvegarde TFTP.</p>
+        <span class="project-link-label">Voir le projet →</span>
+      </a>
+
+      <a href="projet-inventaire-ocs.html" class="project-card">
+        <h3>Inventaire et gestion de parc (OCS Inventory)</h3>
+        <p>Inventaire automatique du parc avec un serveur OCS et un agent Windows.</p>
+        <span class="project-link-label">Voir le projet →</span>
+      </a>
+
+      <a href="projet-visioconference.html" class="project-card">
+        <h3>Équipement des salles de visioconférence</h3>
+        <p>Stage : devis et commande du matériel de deux salles avec un budget de 1 200 euros par salle.</p>
+        <span class="project-link-label">Voir le projet →</span>
+      </a>
+
+      <a href="projet-poste-sauvegardes.html" class="project-card">
+        <h3>Remise en réseau d'un poste et sauvegardes</h3>
+        <p>Stage : poste de production rétabli dans l'AD avec VPN par GPO, puis sauvegardes automatiques Veeam.</p>
+        <span class="project-link-label">Voir le projet →</span>
+      </a>
+
+      <!--
+        Pour ajouter un nouveau projet :
+        1. Dupliquez le bloc <a class="project-card"> ci-dessus.
+        2. Copiez le fichier projet-keeper.html en le renommant (ex: projet-nouveauprojet.html).
+        3. Mettez à jour le titre et le contenu dans la nouvelle page.
+      -->
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section id="contact" class="section contact-section">
+    <h2 class="section-title">Me contacter</h2>
+    <div class="contact-content">
+      <a href="mailto:bastien.canniere2@gmail.com" class="contact-link">
+        bastien.canniere2@gmail.com
+      </a>
+      <!-- Remplacez le # par l'URL de votre profil LinkedIn -->
+      <a href="#" target="_blank" rel="noopener" class="contact-link">
+        LinkedIn
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Bastien Canniere</p>
+</footer>
+
+<script src="theme-switcher.js" defer></script>
+</body>
+</html>

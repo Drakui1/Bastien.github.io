@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Routage inter-VLAN — Bastien CANNIERE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Thème de couleurs : changez uniquement le nom de fichier ci-dessous pour changer toute la palette du site.
+     Options disponibles : theme-light-ciel.css (par défaut) / theme-light-ivoire.css / theme-light-brume.css / theme-dark.css / theme-terminal.css / theme-metro.css -->
+<link rel="stylesheet" href="theme-light-ciel.css" id="theme-link">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-right">
+    <nav class="main-nav">
+      <a href="index.html#projets">← Retour aux projets</a>
+    </nav>
+
+    <!-- Sélecteur de thème : change dynamiquement la feuille de style de couleurs (voir theme-switcher.js) -->
+    <div class="theme-switcher">
+      <label for="theme-select" class="visually-hidden">Choisir un thème de couleurs</label>
+      <select id="theme-select">
+        <option value="theme-light-ciel.css">Ciel clair</option>
+        <option value="theme-light-ivoire.css">Ivoire</option>
+        <option value="theme-light-brume.css">Brume</option>
+        <option value="theme-dark.css">Sombre</option>
+        <option value="theme-terminal.css">Terminal</option>
+        <option value="theme-metro.css">Métro</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="project-page">
+  <section class="section project-hero">
+    <span class="project-eyebrow-plain">Projet</span>
+    <h1 class="project-title">Routage inter-VLAN</h1>
+  </section>
+
+  <!-- ==================== EXPLICATION DU PROJET ==================== -->
+  <section class="section section-alt">
+    <h2 class="section-title">Explication du projet</h2>
+    <div class="project-text">
+      <p>Projet en groupe de quatre, réalisé au lycée sur du matériel réel (commutateurs Cisco SF300 / SF350 et HP 2620, routeur Cisco). Le réseau est découpé en cinq VLAN (IT, SISR, SLAM, CYBER, COMNUM) et un VLAN d'administration, avec des liens trunk 802.1Q entre les commutateurs.</p>
+      <p>Le routage entre VLAN est assuré par un routeur avec une sous-interface par VLAN (« router on a stick »), chacune servant de passerelle. Un serveur DHCP Windows distribue les adresses avec un relais DHCP sur le routeur, et des ACL limitent les échanges autorisés entre VLAN.</p>
+      <p>J'ai configuré le commutateur 2 et participé aux sauvegardes des configurations (TFTP), aux tests de ping (dont un script .bat) et aux comptes rendus.</p>
+      <p>Incidents rencontrés : une commande trunk qui ne fonctionnait pas sur un modèle (il fallait utiliser « add »), un câble routeur/commutateur mal branché, et des port-channels oubliés dans le trunk après la mise en place de LACP.</p>
+      <!-- Pour ajouter une capture : <figure class="project-figure"><img src="images/nom.png" alt="Description"><figcaption>Légende</figcaption></figure> -->
+    </div>
+  </section>
+
+  <!-- ==================== COMPÉTENCES MOBILISÉES ==================== -->
+  <section class="section">
+    <h2 class="section-title">Compétences mobilisées</h2>
+    <div class="project-text">
+      <ul>
+        <li>Création et administration de réseaux (VLAN, trunk 802.1Q)</li>
+        <li>Configuration de commutateurs et de routeurs</li>
+        <li>Routage inter-VLAN, DHCP et relais DHCP</li>
+        <li>Filtrage du trafic avec des ACL</li>
+        <li>Sauvegarde des configurations, tests et documentation</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Bastien Cannière</p>
+</footer>
+
+<script src="theme-switcher.js" defer></script>
+</body>
+</html>

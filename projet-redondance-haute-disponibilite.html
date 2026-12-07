@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Redondance et haute disponibilité — Bastien CANNIERE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Thème de couleurs : changez uniquement le nom de fichier ci-dessous pour changer toute la palette du site.
+     Options disponibles : theme-light-ciel.css (par défaut) / theme-light-ivoire.css / theme-light-brume.css / theme-dark.css / theme-terminal.css / theme-metro.css -->
+<link rel="stylesheet" href="theme-light-ciel.css" id="theme-link">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-right">
+    <nav class="main-nav">
+      <a href="index.html#projets">← Retour aux projets</a>
+    </nav>
+
+    <!-- Sélecteur de thème : change dynamiquement la feuille de style de couleurs (voir theme-switcher.js) -->
+    <div class="theme-switcher">
+      <label for="theme-select" class="visually-hidden">Choisir un thème de couleurs</label>
+      <select id="theme-select">
+        <option value="theme-light-ciel.css">Ciel clair</option>
+        <option value="theme-light-ivoire.css">Ivoire</option>
+        <option value="theme-light-brume.css">Brume</option>
+        <option value="theme-dark.css">Sombre</option>
+        <option value="theme-terminal.css">Terminal</option>
+        <option value="theme-metro.css">Métro</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main class="project-page">
+  <section class="section project-hero">
+    <span class="project-eyebrow-plain">Projet</span>
+    <h1 class="project-title">Redondance et haute disponibilité</h1>
+  </section>
+
+  <!-- ==================== EXPLICATION DU PROJET ==================== -->
+  <section class="section section-alt">
+    <h2 class="section-title">Explication du projet</h2>
+    <div class="project-text">
+      <p>Ce projet regroupe plusieurs mécanismes qui évitent qu'une panne arrête le service. Sur le réseau, j'ai mis en place LACP pour regrouper plusieurs liens entre commutateurs en un seul lien logique, et STP en choisissant un commutateur racine (priorité la plus basse) pour éviter les boucles tout en gardant des liens de secours.</p>
+      <p>Côté serveurs, deux HAProxy partagent une adresse IP virtuelle grâce à Keepalived (protocole VRRP) : l'un est MASTER, l'autre BACKUP. En arrêtant Keepalived sur le MASTER, l'adresse passe automatiquement sur l'autre et le site reste accessible. Les bases MySQL sont répliquées entre deux serveurs, et l'Active Directory dispose d'un second contrôleur de domaine avec DHCP en équilibrage de charge.</p>
+      <!-- Pour ajouter une capture : <figure class="project-figure"><img src="images/nom.png" alt="Description"><figcaption>Légende</figcaption></figure> -->
+    </div>
+  </section>
+
+  <!-- ==================== COMPÉTENCES MOBILISÉES ==================== -->
+  <section class="section">
+    <h2 class="section-title">Compétences mobilisées</h2>
+    <div class="project-text">
+      <ul>
+        <li>Redondance des liens (LACP) et prévention des boucles (STP)</li>
+        <li>Haute disponibilité de services (Keepalived / VRRP, HAProxy)</li>
+        <li>Réplication de bases de données et d'annuaire</li>
+        <li>Tests de panne et validation de la continuité de service</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© 2026 Bastien Cannière</p>
+</footer>
+
+<script src="theme-switcher.js" defer></script>
+</body>
+</html>
