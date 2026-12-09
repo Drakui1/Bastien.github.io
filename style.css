@@ -406,3 +406,6 @@ a:focus-visible, .btn:focus-visible {
   font-size: 0.85rem;
   color: var(--text-muted);
 }
+
+/* Centre le menu du haut */
+.site-header { justify-content: center; }
